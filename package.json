@@ -12,15 +12,15 @@
     "prepare": "husky",
     "dev": "pnpm run .renderer:build && pnpm run .docs:api && pnpm run check:content && pnpm run .site:dev",
     "build": "pnpm run build:website",
-    "build:renderer": "pnpm run .renderer:build",
-    "build:website": "pnpm run .renderer:build && pnpm run .docs:api && pnpm run .site:build && pnpm run .docs:llm",
-    "check": "pnpm run check:style && pnpm run .renderer:check && pnpm run .renderer:build && pnpm run .docs:api && pnpm run check:content && pnpm run .site:check && pnpm run .site:build && pnpm run .docs:llm",
+    "build:renderer": "pnpm --filter @manycore/aholo-viewer run .build",
+    "build:website": "pnpm run build:renderer && pnpm run docs:api && pnpm run build:site && pnpm run docs:llm",
+    "check": "pnpm run check:style && pnpm run .renderer:check && pnpm run build:renderer && pnpm run docs:api && pnpm run check:content && pnpm run .site:check && pnpm run build:site && pnpm run docs:llm",
     "check:style": "oxfmt --disable-nested-config --check && oxlint",
     "check:content": "node scripts/check-content.mjs",
     "check:renderer": "pnpm run .renderer:check",
-    "check:website": "pnpm run .renderer:build && pnpm run .docs:api && pnpm run check:content && pnpm run .site:check",
+    "check:website": "pnpm run build:renderer && pnpm run docs:api && pnpm run check:content && pnpm run .site:check",
     "clean": "pnpm run .renderer:clean && pnpm run .site:clean",
-    "docs:api": "pnpm run build:renderer && pnpm run .docs:api",
+    "docs:api": "pnpm run build:renderer && node scripts/generate-api-docs.mjs",
     "format": "oxfmt --disable-nested-config",
     "oxfmt": "oxfmt --disable-nested-config",
     "preview": "pnpm run .site:preview",
@@ -33,7 +33,12 @@
     ".site:build": "pnpm --filter @manycore/aholo-viewer-website run .build",
     ".site:preview": "pnpm --filter @manycore/aholo-viewer-website run .preview",
     ".site:check": "pnpm --filter @manycore/aholo-viewer-website run .check",
-    ".site:clean": "pnpm --filter @manycore/aholo-viewer-website run .clean"
+    ".site:clean": "pnpm --filter @manycore/aholo-viewer-website run .clean",
+    "build:site": "pnpm --filter @manycore/aholo-viewer-website run .build",
+    "docs:llm": "node scripts/generate-llm-docs.mjs"
+  },
+  "overrides": {
+    "pnpm": "11.6.0"
   },
   "devDependencies": {
     "@internal/utils": "workspace:*",
