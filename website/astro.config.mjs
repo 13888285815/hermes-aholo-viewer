@@ -49,6 +49,7 @@ const rendererInvalidationRules = {
 };
 
 export default defineConfig({
+    base: '/hermes-aholo-viewer',
     output: 'static',
     trailingSlash: 'always',
     build: {
